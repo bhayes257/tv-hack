@@ -12,4 +12,8 @@ Planning. See [docs/plan.md](docs/plan.md) for the approach options and hardware
 
 ## Layout
 - `docs/` – plan, research notes, and findings
+  - [`plan.md`](docs/plan.md) – approach and options
+  - [`hardware.md`](docs/hardware.md) – parts list for the IR controller
+  - [`ir-notes.md`](docs/ir-notes.md) – Samsung IR protocol, codes, and the control plan
+  - [`progress.md`](docs/progress.md) – running log
 - `notes/` – scratch notes (`notes/private/` is gitignored)

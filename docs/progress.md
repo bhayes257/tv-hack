@@ -29,3 +29,19 @@ in `docs/settings-log.md`.
 
 **Next:** capture/confirm the discrete HDMI1/2/4 IR codes on the actual TV (esp. whether
 HDMI4 has one), then design the ESP32 button box.
+
+## Dec 6, 2026: parts chosen + IR research logged
+- Settled the Phase 1 parts (~$32, under budget) and recorded them in
+  [hardware.md](hardware.md): a USB-C ESP32-WROOM-32 2-pack, a 940nm IR emitter +
+  VS1838B receiver kit, and a 235-pc electronics fun kit (breadboard, buttons,
+  transistors, resistors). No soldering needed for the prototype. (Cart verified.)
+- Researched Samsung IR and recorded it in [ir-notes.md](ir-notes.md): TVs use the
+  **SAMSUNG32** protocol (~38kHz, `E0E0` prefix), which the ESP32's IR library handles
+  natively. Confirmed Power (`E0E040BF`) and Source (`E0E0807F`); found a published set
+  with discrete `hdmi1`–`hdmi4`, so a one-press HDMI4 looks plausible (must test).
+- Noted the key constraint: the real remote has only a **Source** button, so discrete
+  per-input codes come from the database, not from capturing the remote.
+- Plan per input: **try the discrete code first, fall back to a Source→navigate macro.**
+
+**Next:** when the parts arrive, capture Power/Source off the remote to confirm standard
+`E0E0`, then test the discrete HDMI1/2/4 codes on the TV.

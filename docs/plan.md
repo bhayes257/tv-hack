@@ -67,6 +67,10 @@ route if the macro isn't good enough.
 - Whether a brightness IR macro is stable enough to live with.
 - Current prices at purchase time (per my rule to verify before buying).
 
+## Details in their own docs
+- [hardware.md](hardware.md) — the parts list for the ESP32 IR box.
+- [ir-notes.md](ir-notes.md) — Samsung IR protocol, known codes, and the two-tier plan.
+
 ## Next steps
 1. Capture/identify discrete HDMI1/2/4 IR codes and confirm each switches the TV
    directly (using a borrowed/cheap IR tool to test before committing to a build).

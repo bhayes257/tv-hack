@@ -1,0 +1,23 @@
+# Local-only context for Claude Code (personal details stay off GitHub)
+CLAUDE.md
+.claude/settings.local.json
+
+# Secrets and device info (TV auth tokens, IPs, MAC addresses, serials)
+.env
+*.token
+secrets/
+notes/private/
+
+# Firmware dumps, logs, captures
+*.bin
+*.img
+*.log
+captures/
+
+# macOS / editors / Python / Node
+.DS_Store
+.vscode/
+__pycache__/
+*.pyc
+.venv/
+node_modules/

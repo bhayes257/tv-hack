@@ -76,3 +76,24 @@ off the Samsung remote.
 
 **Next:** wire the VS1838B receiver to the ESP32 and capture Power/Source off the
 Samsung remote to confirm the `E0E0` codes.
+
+## Dec 10, 2026: IR receiver works; the remote is mostly Bluetooth
+- Wired the VS1838B receiver to the ESP32 with three female-to-male Dupont wires
+  (OUT → D14, GND → GND, VCC → 3V3) through the breadboard, and flashed
+  [firmware/ir_capture](../firmware/ir_capture/ir_capture.ino) (IRremoteESP8266 2.9.0).
+- Lessons from wiring:
+  - The receiver must be pushed **firmly** into the breadboard until it snaps in.
+    Half-seated legs gave pure electrical noise.
+  - The breadboard's printed row numbers are offset from the holes. Go by what lines
+    up visually, not by the numbers.
+  - A digital pull-down test of D14 falsely reported "no signal". Measuring the
+    voltage (`analogReadMilliVolts`) showed 3.1 V, i.e. the receiver was powered and fine.
+  - The Mac once stopped seeing the board until it was plugged into a different
+    port/cable again.
+- Result: the receiver captures the remote. Only **Power** sends IR (and in a
+  non-standard format); everything else on this remote is Bluetooth. Details in
+  [ir-notes.md](ir-notes.md).
+
+**Next:** build the sending side. An IR LED driven by a PN2222 transistor, then a
+loopback test (our LED → our receiver), then send SAMSUNG32 Power and the discrete
+HDMI codes to the real TV.

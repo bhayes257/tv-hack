@@ -27,11 +27,19 @@ touched beyond receiving the same IR it already accepts from its remote.
   codes working for years, but a brand-new 2025 panel is **not guaranteed** to honor
   them — that's the main thing to test.
 
-## The catch: the real remote has no discrete input buttons
-The physical Samsung remote has a single **Source** button (opens the on-screen list),
-not per-HDMI buttons. So capturing from the remote yields Power, Source, and the
-arrow/enter keys — **not** a direct HDMI4 code. Discrete per-input codes come from the
-published database; the ESP32 can send them whether or not any remote has that button.
+## The catch: the real remote is mostly Bluetooth, not IR
+The TV's remote is a newer Samsung smart remote (no Source button at all; inputs are
+reached via Home and the on-screen menus). It talks to the TV mostly over **Bluetooth**.
+Tested Dec 10, 2026 with the ESP32 + VS1838B receiver:
+- Only **Power** sent any infrared. Volume, Home and the others sent nothing (Bluetooth).
+- The Power signal is **not** standard SAMSUNG32: the library reports it as UNKNOWN
+  (short ~1.3 ms header, ~0.5 ms pulses, variable gaps). Likely a Samsung smart-remote
+  format, not the classic `E0E0` codes.
+
+So nothing useful can be copied off this remote. That's fine: the TV's IR receiver still
+accepts the classic SAMSUNG32 codes, so all the codes we send (Power, Source, arrows,
+discrete HDMI) come from the published database. The receiver stays useful as a test
+tool: aim our own IR LED at it to confirm it actually transmits.
 
 ## Build plan: two tiers per input
 1. **Discrete code first** — one button → one input, instant, no on-screen menu. Best
@@ -52,4 +60,5 @@ needs no button). We learn which tier each input lands on the moment we test the
 ## Still to confirm on the actual TV
 - Does a discrete HDMI4 code register? (and HDMI1/HDMI2)
 - Is the Source→navigate macro stable enough as a fallback?
-- Capture Power + Source off the real remote to confirm it's standard `E0E0` SAMSUNG32.
+- ~~Capture Power + Source off the real remote~~ Done: the remote is Bluetooth except
+  Power, which uses a non-standard IR format. Codes come from the database instead.

@@ -45,3 +45,19 @@ HDMI4 has one), then design the ESP32 button box.
 
 **Next:** when the parts arrive, capture Power/Source off the remote to confirm standard
 `E0E0`, then test the discrete HDMI1/2/4 codes on the TV.
+
+## Dec 10, 2026: parts arrived
+- Unboxed and checked everything against [hardware.md](hardware.md); all present:
+  - ESP32-WROOM-32 dev boards, 2-pack, 30-pin, **USB-C**, CP2102 USB-serial chip.
+  - IR kit: 10× 940nm IR emitters (clear), 5× IR photodiodes (black), 5× VS1838B
+    receivers (3-pin, metal shield).
+  - Electronics Fun Kit: 400-point breadboard, 65 jumper wires, 20 F-M Dupont wires,
+    10 buttons, 5× PN2222 NPN transistors, 120 resistors, LEDs, power supply module.
+- **Power answered:** no battery or extra supply needed. The ESP32 is powered (and
+  programmed) through its USB-C port from the Mac or any USB phone charger. The kit's
+  breadboard power module is not used. A USB power bank works if a portable box is
+  wanted later, but a wall charger is simpler for an always-on remote.
+
+**Next:** plug one ESP32 into the Mac and confirm it shows up as a serial port; install
+`arduino-cli` and flash a blink test; then wire the VS1838B and capture Power/Source
+off the Samsung remote.

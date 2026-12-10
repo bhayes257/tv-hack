@@ -113,3 +113,23 @@ HDMI codes to the real TV.
 
 **Next:** take the rig to the TV and try the real codes: Power `E0E040BF`, then the
 discrete HDMI codes (values still to confirm from the published code set).
+
+## Dec 10, 2026: first command works on the real TV
+- Added [firmware/ir_remote](../firmware/ir_remote/ir_remote.ino) (sends a Samsung code
+  when the Mac writes `SEND <hex>`) and [tools/send.py](../tools/send.py) (Mac helper:
+  `python3 tools/send.py E0E040BF`). The on-board receiver echoes `HEARD …` as proof
+  the LED fired.
+- **SAMSUNG32 Power `E0E040BF` turns the 2025 TV off and on.** Classic IR codes work
+  on this panel even though its own remote is Bluetooth.
+- Aiming lessons (three misses before it worked):
+  - The IR sensor is in the small **"SAMSUNG" tab hanging below the screen**, off-center,
+    not the middle of the bottom edge.
+  - The LED must point straight at it; pointed upward it misses even at 6 inches.
+  - The soundbar blocks the bottom edge, so the final box must sit where it can see the
+    tab (or the LED goes on a lead near the tab).
+- Bug fixed: one attempt fired Power dozens of times (stale/unexpected serial input).
+  The firmware now only sends on an exact `SEND ` line, and the helper flushes old
+  serial data first.
+
+**Next:** test discrete HDMI1 `E0E09768`, HDMI2 `E0E07D82`, HDMI4 `E0E0A35C`
+(HDMI1/2 match a published Samsung table; HDMI3/4 unconfirmed).

@@ -133,3 +133,15 @@ discrete HDMI codes (values still to confirm from the published code set).
 
 **Next:** test discrete HDMI1 `E0E09768`, HDMI2 `E0E07D82`, HDMI4 `E0E0A35C`
 (HDMI1/2 match a published Samsung table; HDMI3/4 unconfirmed).
+
+## Dec 10, 2026: Phase 1 goal met: one-press input switching works
+- Sent the discrete codes at the TV's sensor tab:
+  - **HDMI1 `E0E09768`**: switched straight to HDMI1, even from the Home screen.
+  - **HDMI2 `E0E07D82`**: switched straight to HDMI2.
+  - **HDMI4 `E0E0A35C`**: switched straight to HDMI4 (the uncertain one; it works).
+- No on-screen source menu, no navigation: one IR code = one input. The macro fallback
+  isn't needed. Codes recorded in [ir-notes.md](ir-notes.md).
+
+**Next:** turn the breadboard into the real thing: three push buttons (HDMI1/2/4) on the
+ESP32 so it works without the Mac, powered from a USB charger, placed where the LED can
+see the sensor tab. Then Phase 2 (brightness).

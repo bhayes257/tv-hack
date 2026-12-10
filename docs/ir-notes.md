@@ -11,10 +11,17 @@ touched beyond receiving the same IR it already accepts from its remote.
   **send** SAMSUNG32 natively, so no custom timing work is needed.
 
 ## Confirmed codes (short SAMSUNG32 hex)
-| Button | Code |
-|--------|------|
-| Power (toggle) | `E0E040BF` |
-| Source / Input | `E0E0807F` |
+HDMI1/HDMI2 match a published Samsung table (commands `E9`/`BE` on address `07`, which
+convert to the values below). Sent with `IRremoteESP8266`'s `sendSAMSUNG`.
+
+| Button | Code | Status |
+|--------|------|--------|
+| Power (toggle) | `E0E040BF` | ✅ tested on the TV, Dec 10, 2026 |
+| HDMI1 (discrete) | `E0E09768` | ✅ tested: one press, straight to HDMI1 (even from Home) |
+| HDMI2 (discrete) | `E0E07D82` | ✅ tested: one press, straight to HDMI2 |
+| HDMI4 (discrete) | `E0E0A35C` | ✅ tested: one press, straight to HDMI4 |
+| HDMI3 (discrete) | `E0E043BC` | not tested (soundbar ARC port; never needed) |
+| Source / Input | `E0E0807F` | not tested (no longer needed as a fallback) |
 
 ## Discrete input codes
 - A published Samsung code set exists that includes **separate `hdmi1`, `hdmi2`,
@@ -58,7 +65,7 @@ needs no button). We learn which tier each input lands on the moment we test the
   (Pronto/CCF + Broadlink formats).
 
 ## Still to confirm on the actual TV
-- Does a discrete HDMI4 code register? (and HDMI1/HDMI2)
-- Is the Source→navigate macro stable enough as a fallback?
+- ~~Does a discrete HDMI4 code register? (and HDMI1/HDMI2)~~ **Yes, all three work** (Dec 10, 2026).
+  The Source→navigate macro fallback is not needed.
 - ~~Capture Power + Source off the real remote~~ Done: the remote is Bluetooth except
   Power, which uses a non-standard IR format. Codes come from the database instead.

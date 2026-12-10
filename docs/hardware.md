@@ -20,7 +20,12 @@ verify at checkout (Amazon drifts).
 ## Notes & gotchas
 - **USB-C, not micro-USB.** The one spec to double-check on the ESP32 board — micro-USB
   boards would need a different cable.
-- **Cable:** a USB-C-to-USB-C **data** cable (not charge-only). Most likely already owned.
+- **Cable:** a USB-C-to-USB-C **data** cable (not charge-only). Gotcha found on day one:
+  Apple's default USB-C cable powered the board (red light on) but the Mac never saw it;
+  a third-party Thunderbolt cable worked. If the red light is on but no
+  `/dev/cu.usbserial-*` port appears, swap the cable first.
+- **Driver:** none needed. macOS's built-in driver handles the CP2102 chip; the board
+  shows up as `/dev/cu.usbserial-0001`.
 - **Power:** the ESP32 runs off its USB-C port (Mac, charger, or power bank). The Fun
   Kit's power module is not needed (it wants a separate 9V adapter).
 - **IR LED range:** if range is ever weak, gang two LEDs or swap in a stronger one

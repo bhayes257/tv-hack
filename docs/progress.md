@@ -61,3 +61,18 @@ HDMI4 has one), then design the ESP32 button box.
 **Next:** plug one ESP32 into the Mac and confirm it shows up as a serial port; install
 `arduino-cli` and flash a blink test; then wire the VS1838B and capture Power/Source
 off the Samsung remote.
+
+## Dec 10, 2026: first upload works (blink test)
+- Got the Mac talking to the ESP32. The first cable (Apple's) only powered the board;
+  a third-party Thunderbolt cable carried data. No driver install needed (details in
+  [hardware.md](hardware.md)).
+- Installed the toolchain: `arduino-cli` 1.6.0 via Homebrew, plus Espressif's ESP32
+  board package (`esp32:esp32` 4.0.0). Board setting (FQBN): `esp32:esp32:esp32`.
+- Flashed [firmware/blink](../firmware/blink/blink.ino): blue on-board LED (GPIO 2)
+  blinks, and the board reports `LED on / LED off` over serial at 115200 baud.
+- Workflow from the repo folder:
+  - compile: `arduino-cli compile --fqbn esp32:esp32:esp32 firmware/<sketch>`
+  - upload: `arduino-cli upload -p /dev/cu.usbserial-0001 --fqbn esp32:esp32:esp32 firmware/<sketch>`
+
+**Next:** wire the VS1838B receiver to the ESP32 and capture Power/Source off the
+Samsung remote to confirm the `E0E0` codes.

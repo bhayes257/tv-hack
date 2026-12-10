@@ -97,3 +97,19 @@ Samsung remote to confirm the `E0E0` codes.
 **Next:** build the sending side. An IR LED driven by a PN2222 transistor, then a
 loopback test (our LED → our receiver), then send SAMSUNG32 Power and the discrete
 HDMI codes to the real TV.
+
+## Dec 10, 2026: IR sender works (loopback test passes)
+- Built the sending side on the breadboard (rows 20–23):
+  - PN2222 transistor: E → c20, B → c21, C → c22 (flat side facing you: E, B, C).
+  - 1K resistor across the groove e21–f21 (ESP32 D4 → base).
+  - IR LED: short leg a22 (to collector), long leg a23.
+  - 100 Ω resistor across the groove e23–f23, fed from VIN (5 V), so ~35 mA LED pulses.
+  - Wires: blue GND (top row, 2nd pin) → a20; green D4 → j21; orange VIN → j23.
+- Kit gotcha: the resistor strips are labeled without units ("100" = 100 Ω, "100K" =
+  100,000 Ω). Keep pulled resistors apart; 1K and 100 look nearly identical.
+- Flashed [firmware/ir_loopback](../firmware/ir_loopback/ir_loopback.ino): sends a
+  harmless Samsung-format test code (`0x111140BF`, made-up address) every 2 s.
+  The on-board receiver decoded **every** send as `SAMSUNG 0x111140BF`.
+
+**Next:** take the rig to the TV and try the real codes: Power `E0E040BF`, then the
+discrete HDMI codes (values still to confirm from the published code set).
